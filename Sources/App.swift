@@ -45,9 +45,9 @@ struct PreviewRoute: View {
         case "bench":
             DeskView(game: RecompileGame.previewBench()) {}
         case "page":
-            DeskView(game: RecompileGame.previewPage()) {}
+            DeskView(game: RecompileGame.previewPage(), initialSelection: 12) {}
         case "chapter":
-            DeskView(game: RecompileGame.previewChapter()) {}
+            DeskView(game: RecompileGame.previewChapter(), initialSelection: 12) {}
         case "report":
             DeskView(game: RecompileGame.previewReport()) {}
         case "scattered":
@@ -74,7 +74,7 @@ struct HomeView: View {
     var body: some View {
         GeometryReader { geo in
             ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: 13) {
                     masthead
                     dailyCard
                     runCard
@@ -111,7 +111,7 @@ struct HomeView: View {
             Text("RECOMPILE")
                 .font(Face.mono(34, weight: .bold))
                 .foregroundStyle(Ink.body)
-            Text("Ten pages were torn out of the archive and cut into shards. Knit the shards back together, page by page, and read what the manuscript was made to hide.")
+            Text("Ten pages were torn from the archive and cut into shards. Knit them back, page by page, and read what the manuscript hides.")
                 .font(Face.mono(11))
                 .foregroundStyle(Ink.dim)
                 .fixedSize(horizontal: false, vertical: true)
@@ -187,10 +187,14 @@ struct HomeView: View {
     private var weightLegend: some View {
         VStack(alignment: .leading, spacing: 10) {
             Caption(text: "THE FOUR WEIGHTS")
-            legendRow(piece: .shard1, note: "Torn corner. Two of these make a pair.")
-            legendRow(piece: .shard2, note: "A paired corner. Two pairs make a leaf.")
-            legendRow(piece: .shard3, note: "A leaf. Two leaves make a whole page.")
-            legendRow(piece: .page, note: "File it into the manuscript, or burn it for ink.")
+            LazyVGrid(columns: [GridItem(.flexible(), alignment: .leading),
+                                GridItem(.flexible(), alignment: .leading)],
+                      spacing: 10) {
+                legendRow(piece: .shard1, note: "Torn corner · 1 → 2")
+                legendRow(piece: .shard2, note: "A pair · 2 → 3")
+                legendRow(piece: .shard3, note: "A leaf · 3 → page")
+                legendRow(piece: .page, note: "Filed or burned")
+            }
         }
         .padding(14)
         .background(Ink.panel)
@@ -220,9 +224,9 @@ struct HomeView: View {
     private var rules: some View {
         VStack(alignment: .leading, spacing: 8) {
             Caption(text: "HOW A BENCH WORKS")
-            ruleLine("1", "Only shards of the same weight knit, and only side by side. Tap one, then its neighbour.")
-            ruleLine("2", "A crate always holds four sheets. If the bench has no room, the sheets that do not fit are lost outside and pollute the stack.")
-            ruleLine("3", "Every page can be filed into the manuscript or burned. Filing opens chapters; burning pays ink to wipe the bench.")
+            ruleLine("1", "Only equal weights knit, and only side by side. Tap a shard, then its neighbour.")
+            ruleLine("2", "A crate holds four sheets. Sheets that no longer fit are lost, and pollute the stack.")
+            ruleLine("3", "Every page is filed into the manuscript or burned for ink. Filing opens chapters.")
             ruleLine("4", "Ten pages, five chapters, fourteen crates. File them all and the manuscript reads end to end.")
         }
         .padding(14)

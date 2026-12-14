@@ -59,7 +59,7 @@ struct InstrumentButton: View {
             Text(title)
                 .font(Face.mono(15, weight: .medium))
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 16)
+                .padding(.vertical, 13)
                 .background(enabled ? Ink.accent.opacity(0.14) : Ink.panel)
                 .overlay(
                     RoundedRectangle(cornerRadius: 2)

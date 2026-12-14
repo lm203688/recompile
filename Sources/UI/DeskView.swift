@@ -9,19 +9,26 @@ struct DeskView: View {
 
     @State private var selected: Int?
 
+    init(game: RecompileGame, initialSelection: Int? = nil, onDone: @escaping () -> Void = {}) {
+        self._game = ObservedObject(wrappedValue: game)
+        self.onDone = onDone
+        self._selected = State(initialValue: initialSelection)
+    }
+
     private var seedTag: String {
         game.isDaily ? "DAILY · \(game.seedKey)" : game.seedKey
     }
 
     var body: some View {
         GeometryReader { geo in
-            let cell = min((min(geo.size.width - 40, 470) - 24) / 5, (geo.size.height * 0.46) / 5)
+            let cell = min((min(geo.size.width - 28, 520) - 24) / 5, (geo.size.height * 0.50) / 5)
             ZStack {
                 Ink.ground.ignoresSafeArea()
                 VStack(spacing: 0) {
                     header
-                    stats.padding(.horizontal, 20).padding(.top, 16)
-                    board(cell: cell).padding(.top, 16)
+                    stats.padding(.horizontal, 20).padding(.top, 14)
+                    Spacer(minLength: 10)
+                    board(cell: cell)
                     Spacer(minLength: 10)
                     actionBar.padding(.horizontal, 20)
                     logLine.padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 8)
@@ -305,9 +312,16 @@ struct EndOverlay: View {
 
     var body: some View {
         ZStack {
-            Ink.ground.opacity(0.94).ignoresSafeArea()
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 16) {
+            Ink.ground.ignoresSafeArea()
+            Rectangle()
+                .fill(
+                    LinearGradient(colors: [Ink.ground, Ink.panel.opacity(0.9)],
+                                   startPoint: .top, endPoint: .bottom)
+                )
+                .ignoresSafeArea()
+            GeometryReader { geo in
+                ScrollView(showsIndicators: false) {
+                    VStack(alignment: .leading, spacing: 16) {
                     Caption(text: "BENCH REPORT")
                     Text(game.verdict.title)
                         .font(Face.mono(26, weight: .bold))
@@ -353,6 +367,9 @@ struct EndOverlay: View {
                 .padding(.vertical, 28)
                 .frame(maxWidth: 620, alignment: .leading)
                 .frame(maxWidth: .infinity)
+                .frame(minHeight: geo.size.height, alignment: .center)
+                }
+                }
             }
         }
     }
@@ -371,7 +388,6 @@ struct EndOverlay: View {
         .padding(.vertical, 9)
         .overlay(alignment: .bottom) { SheetRule() }
     }
-}
 
 // MARK: - Color mix helper
 
