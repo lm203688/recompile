@@ -21,7 +21,7 @@ struct DeskView: View {
 
     var body: some View {
         GeometryReader { geo in
-            let cell = min((min(geo.size.width - 28, 520) - 24) / 5, (geo.size.height * 0.50) / 5)
+            let cell = min((min(geo.size.width - 28, 760) - 24) / 5, (geo.size.height * 0.52) / 5)
             ZStack {
                 Ink.ground.ignoresSafeArea()
                 VStack(spacing: 0) {
@@ -33,7 +33,7 @@ struct DeskView: View {
                     actionBar.padding(.horizontal, 20)
                     logLine.padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 8)
                 }
-                .frame(maxWidth: 720)
+                .frame(maxWidth: 900)
                 .frame(maxWidth: .infinity)
 
                 if game.phase == .report {
