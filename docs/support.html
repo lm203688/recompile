@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compile Errors: Recompile — Support</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #050508; color: rgba(255,255,255,.82);
+         font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; line-height: 1.6; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 56px 24px 80px; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  .sub { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.42); margin-bottom: 28px; }
+  h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.44);
+       font-weight: 500; margin: 32px 0 10px; }
+  p, li { font-size: 14px; color: rgba(255,255,255,.72); }
+  p { margin: 0 0 12px; }
+  ul { padding-left: 18px; }
+  li { margin-bottom: 10px; }
+  code { color: #b599ff; }
+  hr { border: 0; border-top: 1px solid rgba(255,255,255,.12); margin: 32px 0; }
+  a { color: #b599ff; }
+  footer { font-size: 11px; letter-spacing: .12em; color: rgba(255,255,255,.34); margin-top: 36px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Compile Errors: Recompile</h1>
+  <div class="sub">Support</div>
+
+  <p>A puzzle game about a manuscript that was torn apart. These are the rules the game actually runs on and the answers to what people usually ask.</p>
+
+  <h2>How to knit</h2>
+  <ul>
+    <li>Tap a shard to pick it up, then tap a <b>neighbouring</b> shard of the same weight — up, down, left or right. Diagonals do not count.</li>
+    <li>The pair becomes the next weight up and stays in the cell you tapped second. Every knit pays ink: one for a pair, two for a leaf, three for a whole page.</li>
+    <li>Two leaves (<code>L3</code>) make a whole page. A whole page never knits again — it is either filed or burned.</li>
+  </ul>
+
+  <h2>How the bench fills</h2>
+  <ul>
+    <li>The bench is 25 cells. A crate always holds four sheets, mostly single shards, some pairs, a few leaves.</li>
+    <li>If a crate arrives and the bench has no room, the sheets that do not fit are lost outside. Each lost sheet adds pollution, which is subtracted from your final score.</li>
+    <li>You can drop crates whenever you like — you are never forced to fill the bench. Wiping a cell costs 1 ink (2 for a whole page).</li>
+  </ul>
+
+  <h2>How a run ends</h2>
+  <ul>
+    <li><b>Ten pages</b> filed into the manuscript ends the run at once, with the best verdict.</li>
+    <li>Empty crates with no knittable pair left also closes the bench.</li>
+    <li>Two pages open one chapter. Five chapters, five pieces of the story. Filing is the only way to read them — burning pays ink but leaves the manuscript short.</li>
+  </ul>
+
+  <h2>Daily sheet</h2>
+  <p>One seed per date. Every player gets the same fourteen crates in the same order on the same day, so a daily result is comparable. Free runs use a random seed and do not affect the daily sheet.</p>
+
+  <h2>Progress and restoring</h2>
+  <p>Best score and run counts are stored on your device only. Deleting the app deletes them; there is no cloud save and no account. If you reinstall, the game starts from zero.</p>
+
+  <h2>Purchases and ads</h2>
+  <p>One purchase, everything included. No ads, no in-app purchases, no subscription, no network required.</p>
+
+  <h2>Still stuck</h2>
+  <p>Send the daily date, the seed shown at the top of the bench and a sentence about what happened to <a href="mailto:463102527@qq.com">463102527@qq.com</a>. Screenshots are welcome.</p>
+
+  <hr>
+  <p><a href="./index.html">Game page</a> · <a href="./privacy.html">Privacy policy</a></p>
+  <footer>LAST UPDATED 14 DECEMBER 2026</footer>
+</div>
+</body>
+</html>
