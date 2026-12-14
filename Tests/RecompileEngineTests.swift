@@ -267,7 +267,7 @@ final class RecompileEngineTests: XCTestCase {
     func testLostSheetsPollute() {
         var b = emptyBoard()
         // 24 of 25 cells occupied, one free slot: a crate of four loses three.
-        for idx in 0..<24 {
+        for idx in 0..<25 {
             if idx == 5 { continue }
             b[idx] = .shard3
         }

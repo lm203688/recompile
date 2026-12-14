@@ -173,8 +173,8 @@ final class RecompileGame: ObservableObject {
     func archive(at index: Int) -> Bool {
         guard phase == .bench, let piece = board[index], piece.isPage else { return false }
         board[index] = nil
-        archivedPages += 1
         let before = chaptersRead
+        archivedPages += 1
         let after = min(RecompileRules.chapters, archivedPages / RecompileRules.pagesPerChapter)
         if after > before {
             lastChapter = after
